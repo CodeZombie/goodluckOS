@@ -56,7 +56,7 @@ local apps_table = {
             on_update = SimpQL.UPDATE_STRATEGY.OVERWRITE,
         },
         {
-            name = "icon_filepath",
+            name = "icon",
             type = SimpQL.TYPE.TEXT,
             on_update = SimpQL.UPDATE_STRATEGY.OVERWRITE,
         },
@@ -176,60 +176,3 @@ function M.get_apps_in_category(category)
 end
 
 return M
---
---
--- local apps_table_OLD = {
---     table   = "apps",
---     version = 1,
---     key     = "command",
---     columns = {
---         { name = "id",          sql = "INTEGER PRIMARY KEY", insert = false }, -- A number uniquely identifying this app. Not stable: deleting the sqlite file and rescanning will not necessarily assign the same IDs as before.
---         { name = "command",     sql = "TEXT NOT NULL UNIQUE", update = "keep" }, -- The terminal command which launches the application. Unique and stable.
---         { name = "name",        sql = "TEXT NOT NULL", utf8_clean = true, update = "overwrite" }, -- The user-facing name of the application.
---         { name = "location",    sql = "TEXT", update = "coalesce" }, -- Path to the data file/folder. For a rom, the rom file; for an app, its data folder (e.g. /home/player/apps/mediabox). A real path, so no utf8_clean.
---         { name = "description", sql = "TEXT", utf8_clean = true, update = "coalesce" }, -- A user-facing description (optional).
---         { name = "category",    sql = "TEXT", utf8_clean = true, update = "coalesce" }, -- The category this application belongs to (optional).
---         { name = "icon",        sql = "TEXT", update = "coalesce" }, -- Path to this application's icon image.
---         { name = "source",      sql = "TEXT", update = "overwrite" }, -- File the entry was scanned from (e.g. /home/player/apps/Mediabox/app.puppy).
---         { name = "scanner",     sql = "TEXT", update = "overwrite" }, -- Scanner that produced it (e.g. puppy.lua).
---         { name = "last_seen",   sql = "INTEGER NOT NULL DEFAULT 0", update = "overwrite" }, -- Scan id (unix time) of last sighting; drives --prune.
---         { name = "autolaunch",  sql = "INTEGER NOT NULL DEFAULT 0 CHECK (autolaunch IN (0, 1))", bool_coercion = true, merge = "or", update = "keep" }, -- Whether this app autolaunches on boot. Owned by `app-cache autolaunch` (and appctl), so rescans never touch it ("keep").
---         { name = "terminal",    sql = "INTEGER NOT NULL DEFAULT 0", bool_coercion = true, merge = "or", update = "overwrite" }, -- Whether this is a terminal application.
---         { name = "metadata",    sql = "BLOB NOT NULL DEFAULT (jsonb('{}'))", json = true, update = "patch" }, -- Arbitrary metadata. Rescans merge keys, so keys added by other tools survive.
---     },
---     indexes = {
---         idx_apps_name          = "name COLLATE NOCASE",
---         idx_apps_category_name = "category, name COLLATE NOCASE",
---     },
--- }
---
--- local launchers_table = {
---     table = "launchers",
---     version = 1,
---     key = "command",
---     columns = {
---         { name = "id", sql = "INTEGER PRIMARY KEY", insert = false },
---         { name = "command", sql = "TEXT NOT NULL UNIQUE", update = "keep" },
---         { name = "name", sql = "TEXT NOT NULL", utf8_clean = true, update = "overwrite" },
---         { name = "location", sql = "TEXT", update = "coalesce" },
---         { name = "description", sql = "TEXT", utf8_clean = true,  update = "coalesce" },
---         { name = "source", sql = "TEXT", update = "overwrite" },
---         { name = "scanner", sql = "TEXT", update = "overwrite" },
---         { name = "active", sql = "INTEGER NOT NULL DEFAULT 0 CHECK (active IN (0, 1))", update = "keep" },
---         { name = "metadata", sql = "BLOB NOT NULL DEFAULT (jsonb('{}'))", json = true, update = "patch" },
---     },
---     indexes = {
---         idx_apps_name = "name COLLATE NOCASE"
---     },
--- }
---
--- function M.open_db()
---     local db, err = seekwell.open(M.DB_PATH, { apps_table, launchers_table }, {
---         mkdir = true,
---         mode  = tonumber("666", 8), -- 0666 is world-writable, so anything can r/w the database
---     })
---     if not db then return nil, err end
---     return db, nil
--- end
---
--- return M

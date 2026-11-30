@@ -2,6 +2,7 @@
 set -e
 
 TARGET_DIR=$1
+ROOTFS_DIR=".."
 INITTAB="${TARGET_DIR}/etc/inittab"
 
 # Add USB serial gadget console if it doesn't already exist
@@ -27,3 +28,7 @@ if [ -f "$TARGET_DIR/etc/init.d/S10triggerhappy" ]; then
 fi
 
 mkdir -p ${TARGET_DIR}/etc/player-flags
+
+
+# tar the `./home` folder up and place it in /usr/share/home.tar.gz
+tar -czvf ${TARGET_DIR}/usr/share/home.tar.gz -C ${ROOTFS_DIR}/board/my-device/home .

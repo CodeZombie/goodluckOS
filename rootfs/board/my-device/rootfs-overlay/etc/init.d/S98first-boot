@@ -6,6 +6,8 @@ case "$1" in
     if [ ! -f "$FLAG" ]; then
         echo "Starting initial-setup"
 
+        /usr/local/bin/app-cache scan
+
         /usr/local/bin/initial-setup
 
         touch "$FLAG"

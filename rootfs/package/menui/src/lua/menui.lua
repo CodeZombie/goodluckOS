@@ -3,6 +3,7 @@
 -- SPDX-License-Identifier: MIT
 
 local ffi = require("ffi")
+local fontconfig = require("fontconfig")
 
 ffi.cdef[[
     typedef enum { INPUT_NONE = 0, INPUT_QUIT, INPUT_UP, INPUT_DOWN, INPUT_LEFT, INPUT_RIGHT, INPUT_A, INPUT_B, INPUT_X, INPUT_Y } MenuiInput;
@@ -360,16 +361,30 @@ function menui:start(window_title, app_logic)
         error("Menui:start() must be called with a window title")
     end
 
-    if not lib.Menui_Init(window_title, "/usr/share/fonts/noto/NotoSans.ttf") then
-        print("Failed to initialize Menui!")
+    -- load fonts
+    local fonts = fontconfig.new()
+
+    if not lib.Menui_Init(window_title, fonts:match({lang = "en", weight = "regular"}).file) then
+        print("Menui failed: Failed to load primary font!")
         return
     end
-    if not lib.Menui_LoadFallbackFont("/usr/share/fonts/prompt-font/promptfont.ttf", 1.2) then
-        print("Failed to load fallback emoji font")
+
+    if not lib.Menui_LoadFallbackFont(fonts:match({lang = "ja" }).file, 1.0) then
+        print("Menui failed: Failed to load fallback japanese font")
     end
-    if not lib.Menui_LoadFallbackFont("/usr/share/fonts/noto/NotoEmoji.ttf", 1.25) then
-        print("Failed to load fallback emoji font")
+
+    if not lib.Menui_LoadFallbackFont(fonts:match({lang = "cn" }).file, 1.0) then
+        print("Menui failed: Failed to load fallback chinese font")
     end
+
+    if not lib.Menui_LoadFallbackFont(fonts:match({family = "PromptFont"}).file, 1.2) then
+        print("Menui failed: Failed to load PromptFont font")
+    end
+
+    if not lib.Menui_LoadFallbackFont(fonts:match({family = "Noto Emoji"}).file, 1.25) then
+        print("Menui failed: Failed to load Noto Emoji font")
+    end
+
     local last_input = nil
 
     while lib.Menui_IsRunning() do

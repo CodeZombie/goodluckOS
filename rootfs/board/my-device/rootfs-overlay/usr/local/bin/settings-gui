@@ -44,13 +44,17 @@ end
 
 
 local function set_setting(id, value)
-    if not setting_value_cache[id] then
-        local response, err = send_command(string.format("settings.%s", id), "set", {value=value})
-        if err then
-            menui:push_page("error", {setting_id=id, error_message = err, mode="set"})
-            return
-        end
+    local ok, err = pcall(function ()
+         local response, set_error = send_command(string.format("settings.%s", id), "set", {value=value})
+         if set_error then error(set_error) end
+    end)
+
+    if ok then
         setting_value_cache[id] = value
+    end
+
+    if err then
+        menui:push_page("error", {setting_id=id, error_message = err, mode="set"})
     end
 end
 

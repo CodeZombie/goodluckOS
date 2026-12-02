@@ -1,5 +1,6 @@
 ## [UNRELEASED]
 ### Added
+- USB networking: SSH, SCP and SFTP over the USB cable, switched on with `usb-mode.sh network`
 - Luajit + several lua libraries (lsqlite3, lua-sdl2, etc)
 - `sqlite3`
 - Firmware Update utility and system utilities.
@@ -22,6 +23,9 @@
 - `file-manager` - A simple file browser written with Lua and Menui
 - `update` - A firmware update utility. 
 - `update-gui` A firmware update application written with `Lua` and `Menui`
+
+### Fixed
+- Shutdown and reboot no longer hang with the USB cable plugged in
 
 ### Changed
 - The `HOME` partition is now created at the correct size and populated on first boot instead of being baked into the flashable image and needing to be resized later.

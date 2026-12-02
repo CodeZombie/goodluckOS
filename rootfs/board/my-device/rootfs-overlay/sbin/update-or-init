@@ -1,0 +1,28 @@
+#!/opt/updater/busybox-static sh
+B=/opt/updater/busybox-static
+FLAG=/etc/player-flags/update-request
+
+$B mkdir -p /proc /sys /dev
+$B mount -t proc proc /proc
+$B mount -t sysfs sys /sys
+[ -e /dev/null ] || $B mount -t devtmpfs dev /dev
+
+klog() { echo "update-and-init: $*" > /dev/kmsg; echo "update-and-init: $*" > /dev/console; }
+
+if [ ! -e "$FLAG" ]; then
+    exec /sbin/init "$@"
+fi
+
+update_file_path=$($B cat "$FLAG")
+klog "update requested: '$update_file_path'"
+
+$B mkdir -p /ram
+$B mount -t tmpfs -o size=64m tmpfs /ram || { klog "tmpfs mount failed"; exec /sbin/init "$@"; }
+$B cp /opt/updater/busybox-static /opt/updater/update.sh /ram/ \
+    || { klog "copy to ram failed"; exec /sbin/init "$@"; }
+$B mkdir -p /ram/old /ram/proc /ram/sys /ram/dev
+
+cd /ram
+$B pivot_root . old || { klog "pivot_root failed"; exec /sbin/init "$@"; }
+klog "pivoted, starting stage 2"
+exec /busybox-static sh /update.sh "$update_file_path"

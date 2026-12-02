@@ -1,0 +1,93 @@
+#!/bin/sh
+
+LOG="/var/log/create-home.log"
+
+log() {
+    echo "create-home: $*"                       # console
+    echo "create-home: $*" > /dev/kmsg 2>/dev/null   # shows up in dmesg
+    mkdir -p /var/log 2>/dev/null
+    echo "$(date '+%F %T') $*" >> "$LOG" 2>/dev/null
+}
+
+DISK="/dev/mmcblk0"
+PART="/dev/mmcblk0p2"
+MOUNTPOINT="/home/player"
+TARBALL="/usr/share/home.tar.gz"
+FSTAB_LINE="$PART  $MOUNTPOINT  vfat  defaults,rw,uid=1000,gid=1000,umask=022  0  0"
+
+# Never create anything below this sector (128 MiB).
+MIN_START=262144
+# Don't bother if less than 64 MiB would remain (FAT32 needs a minimum size)
+MIN_SECTORS=131072
+
+case "$1" in
+  start)
+    if [ ! -b "$PART" ]; then
+        DISK_SECTORS=$(cat "/sys/block/${DISK##*/}/size")
+
+        # End of the highest existing partition
+        LAST_END=$(sfdisk -d "$DISK" | awk '
+            /start=/ {
+                gsub(/[,=]/," ")
+                for (i=1;i<=NF;i++) {
+                    if ($i=="start") s=$(i+1)
+                    if ($i=="size")  z=$(i+1)
+                }
+                e=s+z; if (e>max) max=e
+            } END {print max+0}')
+
+        # Align up to 1 MiB, then enforce the hard floor
+        START=$(( (LAST_END + 2047) / 2048 * 2048 ))
+        [ "$START" -lt "$MIN_START" ] && START=$MIN_START
+
+        SIZE=$(( DISK_SECTORS - START ))
+
+        if [ "$SIZE" -lt "$MIN_SECTORS" ]; then
+            log "Not enough free space after sector $START ($SIZE sectors); skipping home partition."
+            exit 0
+        fi
+
+        log "First boot: creating partition at sector $START, size $SIZE sectors..."
+        echo "start=$START, size=$SIZE, type=c" | sfdisk --append --no-reread "$DISK" || exit 1
+        partx -u "$DISK"
+
+        for i in 1 2 3 4 5; do
+            [ -b "$PART" ] && break
+            sleep 1
+        done
+        [ -b "$PART" ] || { log "Error: $PART did not appear."; exit 1; }
+    fi
+
+    # Format if there's no filesystem yet (crash-safe)
+    if ! blkid "$PART" 2>/dev/null | grep -q 'TYPE="vfat"'; then
+        log "Formatting $PART as FAT32..."
+        # Wipe the first MiB so stale signatures from old data can't confuse anything
+        dd if=/dev/zero of="$PART" bs=1M count=1 2>/dev/null
+        mkfs.vfat -F 32 -n HOME "$PART" || { log "Error: mkfs.vfat failed"; exit 1; }
+    fi
+
+    grep -q "^$PART " /etc/fstab || echo "$FSTAB_LINE" >> /etc/fstab
+
+    mkdir -p "$MOUNTPOINT"
+    mountpoint -q "$MOUNTPOINT" || mount "$MOUNTPOINT" || exit 1
+
+    if [ -f "$TARBALL" ]; then
+        if tar -xzof "$TARBALL" -C "$MOUNTPOINT"; then
+            rm -f "$TARBALL"
+        else
+            log "Error: failed to extract $TARBALL."
+            exit 1
+        fi
+    fi
+
+    sync
+    ;;
+  stop|restart)
+    ;;
+  *)
+    log "Usage: $0 {start}"
+    exit 1
+    ;;
+esac
+
+exit 0

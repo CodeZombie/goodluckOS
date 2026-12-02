@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+if [ "$#" -ne 1 ]; then
+    echo "Usage: $0 <filepath>" >&2
+    exit 1
+fi
+
+filepath="$1"
+
+# Ensure the path exists and is a regular file
+if [ ! -f "$filepath" ]; then
+    echo "Error: '$filepath' does not exist or is not a regular file." >&2
+    exit 1
+fi
+
+# Resolve to a full (canonical) path if possible, otherwise keep the provided path
+if fullpath=$(readlink -f "$filepath" 2>/dev/null); then
+    :
+else
+    case "$filepath" in
+        /*) fullpath="$filepath" ;;
+        *)  fullpath="$(pwd)/$filepath" ;;
+    esac
+fi
+
+# Verify the file is a gzip-compressed tar archive (.tar.gz / .tgz) and readable by tar
+case "$fullpath" in
+    *.tar.gz|*.tgz) ;;
+    *)
+        echo "Error: '$filepath' does not have a .tar.gz or .tgz extension." >&2
+        exit 1
+        ;;
+esac
+
+if ! tar -tzf "$fullpath" >/dev/null 2>&1; then
+    echo "Error: '$filepath' is not a valid tar.gz archive." >&2
+    exit 1
+fi
+
+# Write the full path to the flag file
+flag_dir="/etc/player-flags"
+flag_file="$flag_dir/update-request"
+
+mkdir -p "$flag_dir"
+printf '%s\n' "$fullpath" > "$flag_file"
+
+# Reboot the system
+if [ "$(id -u)" -eq 0 ]; then
+    /sbin/reboot
+else
+    doas /sbin/reboot
+fi

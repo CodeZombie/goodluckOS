@@ -5,6 +5,13 @@ COMMAND=/usr/local/bin/puppy
 VERSION=2.0.0
 AUTHOR=Jeremy Clark
 
+[LAUNCHER]
+NAME=Pico Puppy
+DESCRIPTION=The simplest possible launcher launcher for goodluckOS
+COMMAND=/usr/local/bin/pico-puppy
+VERSION=0.0.1
+AUTHOR=Jeremy Clark
+
 [ENTRY]
 CATEGORY=System
 NAME=Reboot
@@ -39,6 +46,19 @@ NAME=Application Manager
 DESCRIPTION=Install and uninstall applications
 COMMAND=application-manager
 ICON=/usr/share/icons/system-settings.png
+
+[ENTRY]
+CATEGORY=System
+NAME=System Update
+DESCRIPTION=Install system updates
+COMMAND=update-gui
+ICON=/usr/share/icons/system-settings.png
+
+[ENTRY]
+CATEGORY=System
+NAME=File Manager
+DESCRIPTION=Manage files on your system
+COMMAND=file-manager
 
 [ENTRY]
 CATEGORY=System

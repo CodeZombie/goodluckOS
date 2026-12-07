@@ -1,0 +1,5 @@
+# Added by start.sh when the host has no GPU render node (macOS, VMs):
+# drops the device so the container can start. QEMU then renders in software.
+services:
+  emulator:
+    devices: !reset []

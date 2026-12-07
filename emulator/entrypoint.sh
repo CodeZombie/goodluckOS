@@ -29,14 +29,21 @@ rm -rf "$STAGE"
 echo ">> Starting emulator..."
 
 
+if [ -e /dev/dri/renderD128 ]; then
+    GPU=(-device virtio-gpu-gl-pci,xres="$SCREEN_W",yres="$SCREEN_H"
+         -display egl-headless,rendernode=/dev/dri/renderD128)
+else
+    echo ">> No GPU render node: the guest will render in software (slow)"
+    GPU=(-device virtio-gpu-pci,xres="$SCREEN_W",yres="$SCREEN_H" -display none)
+fi
+
 QEMU=(exec qemu-system-arm -M virt,highmem=off -cpu max -m 512M -smp 4 -nic none
     -kernel /inputs/kernel
     -append "root=/dev/vda rw console=ttyAMA0 earlycon"
     -drive if=none,file="$ROOTFS_IMG",id=disk,format=raw
     -device virtio-blk-pci,drive=disk
-    -device virtio-gpu-gl-pci,xres="$SCREEN_W",yres="$SCREEN_H"
+    "${GPU[@]}"
     -device virtio-keyboard-pci
-    -display egl-headless,rendernode=/dev/dri/renderD128
     -chardev "socket,id=ser0,host=0.0.0.0,port=5556,server=on,wait=off,logfile=/dev/stdout,logappend=on"
     -serial chardev:ser0
     -serial mon:stdio

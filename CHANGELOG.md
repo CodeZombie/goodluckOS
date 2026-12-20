@@ -26,6 +26,7 @@
 
 ### Fixed
 - Shutdown and reboot no longer hang with the USB cable plugged in
+- PPSSPP no longer reports "Core system files missing": a core override points it at the assets installed in `/usr/share/libretro/system/PPSSPP`
 
 ### Changed
 - The `HOME` partition is now created at the correct size and populated on first boot instead of being baked into the flashable image and needing to be resized later.

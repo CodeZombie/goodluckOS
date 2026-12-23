@@ -31,6 +31,7 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Ship of Harkinian & 2 Ship 2 Harkinian | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters](https://github.com/alvesmaicon/glOSports-harbourmasters) |
 | Minecraft (Bedrock) | TwtEnchantP0wer | [https://github.com/TwtEnchantp0wer/glosports-minecraft-bedrock/releases/](https://github.com/TwtEnchantp0wer/glosports-minecraft-bedrock/releases/) |
 | Counter Strike 1.6 | mertmint | [https://github.com/mertmint/cs1.6glOS/releases/](https://github.com/mertmint/cs1.6glOS/releases/) |
+| Plants vs. Zombies: Game of the Year Edition (2009) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-pvz/releases/](https://github.com/alvesmaicon/glOSports-pvz/releases/)
 
 ### Did we miss something?
 If you want your software/port included in this document, open a new [Issue](https://github.com/CodeZombie/goodluckOS/issues/) (or make an PR for this file) and we'll add it right away.

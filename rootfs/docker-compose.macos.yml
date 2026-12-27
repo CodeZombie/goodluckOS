@@ -1,0 +1,9 @@
+# Added by start.sh on macOS: Buildroot's output lives in a (case-sensitive)
+# named volume, and only out/images, where rootfs.tar lands, is shared with the host.
+services:
+  goodluck-builder:
+    volumes:
+      - buildroot-out:/src/out
+      - ./out/images:/src/out/images
+volumes:
+  buildroot-out:

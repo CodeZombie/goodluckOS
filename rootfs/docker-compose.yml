@@ -2,6 +2,9 @@ version: '3.8'
 services:
   goodluck-builder:
     build: .
+    # Buildroot's LuaJIT only builds on an x86 host, so arm64 hosts
+    # (Apple Silicon) run this container emulated. No effect on x86.
+    platform: linux/amd64
     volumes:
       - ./scripts:/src/scripts:ro,z
       - ./board:/src/board:ro,z

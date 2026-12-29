@@ -6,7 +6,7 @@ An uncompromisingly fast, small, modern, and feature-rich custom firmware for A2
 >
 > Please visit [The Firmware Builder](https://codezombie.github.io/goodluckOS/download.html). This will walk you through the steps of identifying if you have a compatible unit, and building a flashable goodluckOS image.
 
-Latest release: **0.1.0** - Oct 10, 2026
+Latest release: **0.2.0** - Dec 28, 2026
 
 # Features 
 | Feature | Stock Firmware | goodluckOS |

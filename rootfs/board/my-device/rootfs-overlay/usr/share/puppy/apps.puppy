@@ -215,8 +215,8 @@ COMMAND=chocolate-doom -iwad %s
 [ARCHIVE]
 NAME=Nintendo DS
 Description=Nintendo DS
-ENTRY_DIRECTORIES=/home/player/roms/doom;/media/external/roms/nds
+ENTRY_DIRECTORIES=/home/player/roms/nds;/media/external/roms/nds
 ENTRY_EXTENSIONS=nds
-ENTRY_ICONS_DIRECTORIES=/home/player/roms/doom/icons;/media/external/roms/nds/icons
+ENTRY_ICONS_DIRECTORIES=/home/player/roms/nds/icons;/media/external/roms/nds/icons
 DEFAULT_ICON=/usr/share/icons/nds.png
-COMMAND=dseperate %s
+COMMAND=dsperate %s

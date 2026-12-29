@@ -18,6 +18,7 @@ mkdir -p overlay/roms/genesis/icons
 mkdir -p overlay/roms/sms/icons
 mkdir -p overlay/roms/gg/icons
 mkdir -p overlay/roms/segacd/icons
+mkdir -p overlay/roms/nds/icons
 mkdir -p overlay/.config/retroarch/cores
 
 rm -rf staging

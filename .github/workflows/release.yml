@@ -1,0 +1,145 @@
+name: Release
+
+# A tag like 0.3.0 becomes a draft release with the image zips; run by hand, the zips are only artifacts
+on:
+  push:
+    tags: ['[0-9]*', 'v[0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      # build.sh would pick the runner's podman, which copies the whole kernel tree for every layer
+      - name: Build the kernel and the boot images
+        working-directory: kernel
+        run: |
+          sudo rm -f /usr/bin/podman
+          ./build.sh hw
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: kernel
+          path: kernel/out/android_boot_*.img
+          if-no-files-found: error
+          retention-days: 14
+
+  rootfs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+
+      # Some runners have a 72 GB disk, most of it taken by tools this build never uses
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/hostedtoolcache /opt/ghc \
+            /usr/local/.ghcup /usr/share/swift /usr/lib/jvm
+          df -h /
+
+      # The same service as rootfs/start.sh, without its interactive shell
+      - name: Build the rootfs
+        working-directory: rootfs
+        shell: bash
+        run: |
+          docker compose run --build --rm -T goodluck-builder \
+            bash -c "/src/scripts/configure.sh && /src/scripts/build.sh" \
+            2>&1 | tee build.log | grep --line-buffered '^>>>'
+          df -h /
+
+      - name: Show the end of the build log
+        if: failure()
+        run: tail -n 150 rootfs/build.log
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: rootfs
+          path: rootfs/out/images/rootfs.tar
+          if-no-files-found: error
+          retention-days: 14
+
+  images:
+    needs: [kernel, rootfs]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: kernel
+          path: kernel/out
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: rootfs
+          path: rootfs/out/images
+
+      # On dev, HOME is part of the rootfs
+      - name: Build HOME
+        if: hashFiles('home/build.sh') != ''
+        working-directory: home
+        run: ./build.sh > /dev/null
+
+      - name: Build the images
+        working-directory: image
+        run: |
+          sudo rm -f /usr/bin/podman
+          ./build.sh
+          df -h /
+
+      # One zip per boot image, named after the tag, or after the commit when run by hand
+      - name: Zip the images
+        working-directory: image/out
+        run: |
+          version=${GITHUB_SHA::7}
+          if [ "$GITHUB_REF_TYPE" = tag ]; then version=${GITHUB_REF_NAME#v}; fi
+          for boot in ../staging/android_boot_*.img; do
+            variant=$(basename "${boot#../staging/android_boot_}" .img)
+            name=goodluck_${version}_base_$variant
+            mv "goodluck_base_$variant.img" "$name.img"
+            zip "$name.zip" "$name.img"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: images
+          path: image/out/*.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: images
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: images
+          path: dist
+
+      # A release that already exists for the tag gets these zips in place of its own
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/*.zip --draft --verify-tag --generate-notes \
+              --title "goodluckOS v${GITHUB_REF_NAME#v}"
+          fi

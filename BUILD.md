@@ -55,6 +55,16 @@ Enter the `image` directory and run `build.sh`.
 
 This image can now be flashed directly onto an SD Card and used in TF slot 1 to boot goodluckOS.
 
+### 5. Releases
+Pushing a version tag runs all of the steps above on GitHub, from a clean checkout, and leaves a draft release with the four image zips:
+```
+git tag 0.3.0
+git push origin 0.3.0
+```
+When it is done, write the notes of the draft and publish it.
+
+The Release workflow can also be run by hand on any branch, from the Actions tab. The zips are then in the `images` artifact of the run, and no release is made.
+
 ## Dumping your MicroSD Card
 To build a complete, flashable goodluckOS image, you must provide the first 128mb of data from the original microSD card that came with the GA36-MB.
 A complete 64gb dump of the sd card can be found online, or you can dump just the part we need yourself:

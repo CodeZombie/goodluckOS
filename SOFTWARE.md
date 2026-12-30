@@ -10,6 +10,7 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | ---- | ------ | ----------- | ---- |
 | Kennel | rincewindcz | A feature-packed alternative launcher | [https://github.com/rincewindcz/kennel](https://github.com/rincewindcz/kennel) |
 | Emulation Station | Ported by Maicon Alves | Everyone's favorite launcher | [https://github.com/alvesmaicon/goodluckOS-emulationstation/releases](https://github.com/alvesmaicon/goodluckOS-emulationstation/releases) |Maicon Alves
+| Interfaz | Minepacman | A launcher with seven console-inspired styles, plus Puppy one step away. Menus in Spanish | [https://github.com/Minepacman/interfaz-goodluckos/releases](https://github.com/Minepacman/interfaz-goodluckos/releases) |
 
 ## Ports
 | Game | Port Author | Link |

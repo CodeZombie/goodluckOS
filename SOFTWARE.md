@@ -36,6 +36,10 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Super Mario 64 (Ghostship) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters/releases/](https://github.com/alvesmaicon/glOSports-harbourmasters/releases/) |
 | Cuphead | Maicon Alves | [https://github.com/alvesmaicon/glOSports-cuphead/releases](https://github.com/alvesmaicon/glOSports-cuphead/releases) |
 | Subway Surfers | Maicon Alves | [https://github.com/alvesmaicon/glOSports-subway/releases](https://github.com/alvesmaicon/glOSports-subway/releases) |
+| Nazi Zombies: Portable | nataninacio460-ui | [https://github.com/nataninacio460-ui/Nazi-Zombies-GoodLuckOS/releases](https://github.com/nataninacio460-ui/Nazi-Zombies-GoodLuckOS/releases) |
+| Snowman Stack | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-SnowmanStack-v1.0.0/releases](https://github.com/nataninacio460-ui/glOSports-SnowmanStack-v1.0.0/releases) |
+| Friday Night Funkin' | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases](https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases) |
+| Morrowind | Ankron2013 | [https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases](https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases) |
 
 ### Did we miss something?
 If you want your software/port included in this document, open a new [Issue](https://github.com/CodeZombie/goodluckOS/issues/) (or make an PR for this file) and we'll add it right away.

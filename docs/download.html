@@ -696,6 +696,7 @@ document.addEventListener("alpine:init", () => {
         this.step1Logs.addLine("------------------------", "bad");
         this.step1Logs.addLine("Please save a copy of your script.bin file and submit it to us for review here:", "bad");
         this.step1Logs.addLine("https://github.com/CodeZombie/goodluckOS/issues", "link");
+        this.step1Logs.addLine("(Github doesn't like .bin files, so we'll rename it to \"script.bin.txt\" for you.)", "bad");
         this.step1Logs.addLine("If we determine that goodluckOS is safe to use with your device, we'll add support in this tool and notify you when it's ready.", "bad");
       }
     },
@@ -720,7 +721,7 @@ document.addEventListener("alpine:init", () => {
 
     /* ---- actions ---- */
     downloadScriptBin() {
-      this.saveBlob(this.scriptBlob, "script.bin");
+      this.saveBlob(this.scriptBlob, "script.bin.txt");
     },
 
     proceedWithUnsupportedVariant() {

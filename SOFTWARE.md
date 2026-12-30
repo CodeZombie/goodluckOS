@@ -42,6 +42,7 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Friday Night Funkin' | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases](https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases) |
 | Morrowind | Ankron2013 | [https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases](https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases) |
 | Geometry Dash | Maicon Alves | [https://github.com/alvesmaicon/glOSports-gdash/releases](https://github.com/alvesmaicon/glOSports-gdash/releases) |
+| Mr. Rescue | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-MrRescue/releases](https://github.com/nataninacio460-ui/glOSports-MrRescue/releases)
 
 ### Did we miss something?
 If you want your software/port included in this document, open a new [Issue](https://github.com/CodeZombie/goodluckOS/issues/) (or make an PR for this file) and we'll add it right away.

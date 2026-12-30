@@ -9,6 +9,7 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Name | Author | Description | Link |
 | ---- | ------ | ----------- | ---- |
 | Kennel | rincewindcz | A feature-packed alternative launcher | [https://github.com/rincewindcz/kennel](https://github.com/rincewindcz/kennel) |
+| Emulation Station | Ported by Maicon Alves | Everyone's favorite launcher | [https://github.com/alvesmaicon/goodluckOS-emulationstation/releases](https://github.com/alvesmaicon/goodluckOS-emulationstation/releases) |Maicon Alves
 
 ## Ports
 | Game | Port Author | Link |
@@ -40,6 +41,7 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Snowman Stack | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-SnowmanStack-v1.0.0/releases](https://github.com/nataninacio460-ui/glOSports-SnowmanStack-v1.0.0/releases) |
 | Friday Night Funkin' | nataninacio460-ui | [https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases](https://github.com/nataninacio460-ui/glOSports-fridaynightfunkin/releases) |
 | Morrowind | Ankron2013 | [https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases](https://github.com/Ankron2013/openmw-for-ga36-mb-a33/releases) |
+| Geometry Dash | Maicon Alves | [https://github.com/alvesmaicon/glOSports-gdash/releases](https://github.com/alvesmaicon/glOSports-gdash/releases) |
 
 ### Did we miss something?
 If you want your software/port included in this document, open a new [Issue](https://github.com/CodeZombie/goodluckOS/issues/) (or make an PR for this file) and we'll add it right away.

@@ -48,6 +48,10 @@ case "$1" in
         fi
 
         log "First boot: creating partition at sector $START, size $SIZE sectors..."
+        # Wipe the first MiB before the partition exists, so a signature left there by an
+        # earlier use of the card can't be mistaken for somebody's files further down
+        dd if=/dev/zero of="$DISK" bs=1M seek=$((START / 2048)) count=1 conv=notrunc 2>/dev/null || exit 1
+        sync
         echo "start=$START, size=$SIZE, type=c" | sfdisk --append --no-reread "$DISK" || exit 1
         partx -u "$DISK"
 
@@ -58,13 +62,21 @@ case "$1" in
         [ -b "$PART" ] || { log "Error: $PART did not appear."; exit 1; }
     fi
 
-    # Format if there's no filesystem yet (crash-safe)
-    if ! blkid "$PART" 2>/dev/null | grep -q 'TYPE="vfat"'; then
-        log "Formatting $PART as FAT32..."
-        # Wipe the first MiB so stale signatures from old data can't confuse anything
-        dd if=/dev/zero of="$PART" bs=1M count=1 2>/dev/null
-        mkfs.vfat -F 32 -n HOME "$PART" || { log "Error: mkfs.vfat failed"; exit 1; }
-    fi
+    # Format if there's no filesystem yet (crash-safe). A partition that holds anything other
+    # than FAT has somebody's files on it and is never formatted here.
+    FSTYPE=$(blkid "$PART" 2>/dev/null | sed -n 's/.* TYPE="\([^"]*\)".*/\1/p')
+    case "$FSTYPE" in
+        vfat)
+            ;;
+        "")
+            log "Formatting $PART as FAT32..."
+            mkfs.vfat -F 32 -n HOME "$PART" || { log "Error: mkfs.vfat failed"; exit 1; }
+            ;;
+        *)
+            log "Error: $PART holds a $FSTYPE filesystem, not FAT32. Leaving it untouched: copy its files to a PC and format it as FAT32 there."
+            exit 1
+            ;;
+    esac
 
     grep -q "^$PART " /etc/fstab || echo "$FSTAB_LINE" >> /etc/fstab
 

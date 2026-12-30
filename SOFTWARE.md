@@ -28,11 +28,14 @@ Thanks to the oustanding work by the goodluckOS community, we now have a growing
 | Undertale | igol23 | [https://github.com/igol23/glOSports-undertale](https://github.com/igol23/glOSports-undertale) |
 | Luanti (Minetest) | Maicon Alves | [https://github.com/alvesmaicon/luanti](https://github.com/alvesmaicon/luanti) |
 | Stardew Valley | Maicon Alves | [https://github.com/alvesmaicon/glOSports-stardew/releases](https://github.com/alvesmaicon/glOSports-stardew/releases)
-| Ship of Harkinian & 2 Ship 2 Harkinian | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters](https://github.com/alvesmaicon/glOSports-harbourmasters) |
+| Ocarina of Time (Ship of Harkinian) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters](https://github.com/alvesmaicon/glOSports-harbourmasters) |
+| Majora's Mask (2 Ship 2 Harkinian) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters](https://github.com/alvesmaicon/glOSports-harbourmasters) |
 | Minecraft (Bedrock) | TwtEnchantP0wer | [https://github.com/TwtEnchantp0wer/glosports-minecraft-bedrock/releases/](https://github.com/TwtEnchantp0wer/glosports-minecraft-bedrock/releases/) |
 | Counter Strike 1.6 | mertmint | [https://github.com/mertmint/cs1.6glOS/releases/](https://github.com/mertmint/cs1.6glOS/releases/) |
-| Plants vs. Zombies: Game of the Year Edition (2009) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-pvz/releases/](https://github.com/alvesmaicon/glOSports-pvz/releases/)
+| Plants vs. Zombies: Game of the Year Edition (2009) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-pvz/releases/](https://github.com/alvesmaicon/glOSports-pvz/releases/) |
 | Super Mario 64 (Ghostship) | Maicon Alves | [https://github.com/alvesmaicon/glOSports-harbourmasters/releases/](https://github.com/alvesmaicon/glOSports-harbourmasters/releases/) |
+| Cuphead | Maicon Alves | [https://github.com/alvesmaicon/glOSports-cuphead/releases](https://github.com/alvesmaicon/glOSports-cuphead/releases) |
+| Subway Surfers | Maicon Alves | [https://github.com/alvesmaicon/glOSports-subway/releases](https://github.com/alvesmaicon/glOSports-subway/releases) |
 
 ### Did we miss something?
 If you want your software/port included in this document, open a new [Issue](https://github.com/CodeZombie/goodluckOS/issues/) (or make an PR for this file) and we'll add it right away.

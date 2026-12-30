@@ -7,7 +7,7 @@ $B mount -t proc proc /proc
 $B mount -t sysfs sys /sys
 [ -e /dev/null ] || $B mount -t devtmpfs dev /dev
 
-klog() { echo "update-and-init: $*" > /dev/kmsg; echo "update-and-init: $*" > /dev/console; }
+klog() { echo "update-or-init: $*" > /dev/kmsg; echo "update-or-init: $*" > /dev/console; }
 
 if [ ! -e "$FLAG" ]; then
     exec /sbin/init "$@"

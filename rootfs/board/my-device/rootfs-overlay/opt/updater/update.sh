@@ -2,7 +2,7 @@
 #
 # update.sh - stage 2 of the updater.
 #
-# Runs as PID 1 from tmpfs after update-and-init has pivoted into it.
+# Runs as PID 1 from tmpfs after update-or-init has pivoted into it.
 # The old rootfs is mounted at /old and is not needed after this point.
 #
 # Usage:   update.sh /home/player/UPDATE.tar.gz
@@ -117,7 +117,7 @@ mount $ROOTDEV /newroot || die "can't mount $ROOTDEV"
 cd /newroot || die "can't cd to /newroot"
 
 # Wipe the old rootfs, keeping only what lets a power-cut boot retry the update:
-#   sbin/update-and-init, opt/updater/, etc/player-flags/update-request
+#   sbin/update-or-init, opt/updater/, etc/player-flags/update-request
 log "wiping old rootfs"
 for f in $(ls -A); do
     case "$f" in
@@ -125,7 +125,7 @@ for f in $(ls -A); do
         *) rm -rf "$f" ;;
     esac
 done
-wipe_except sbin update-and-init
+wipe_except sbin update-or-init
 wipe_except opt  updater
 wipe_except etc  player-flags
 wipe_except etc/player-flags update-request

@@ -59,3 +59,17 @@
 &ths {
     status = "okay";
 };
+
+
+&pio {
+    usb0_id_det_pin: usb0-id-det-pin {
+        pins = "PH8";
+        function = "gpio_in";
+        bias-pull-up;
+    };
+};
+
+&usbphy {
+    pinctrl-names = "default";
+    pinctrl-0 = <&usb0_id_det_pin>;
+};
